@@ -1,0 +1,96 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "STM32: 配置 Debug",
+      "type": "process",
+      "command": "D:\\C++\\CLion 2025.1\\bin\\cmake\\win\\x64\\bin\\cmake.exe",
+      "args": [
+        "--preset",
+        "stm32-debug"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      }
+    },
+    {
+      "label": "STM32: 编译 Debug",
+      "type": "process",
+      "command": "D:\\C++\\CLion 2025.1\\bin\\cmake\\win\\x64\\bin\\cmake.exe",
+      "args": [
+        "--build",
+        "--preset",
+        "stm32-debug"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "dependsOn": [
+        "STM32: 配置 Debug"
+      ],
+      "dependsOrder": "sequence",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      }
+    },
+    {
+      "label": "STM32: DAP 下载",
+      "type": "process",
+      "command": "D:\\C++\\CLion 2025.1\\bin\\cmake\\win\\x64\\bin\\cmake.exe",
+      "args": [
+        "--build",
+        "--preset",
+        "flash-dap"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "dependsOn": [
+        "STM32: 配置 Debug"
+      ],
+      "dependsOrder": "sequence",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      }
+    },
+    {
+      "label": "STM32: DAP 复位",
+      "type": "process",
+      "command": "D:\\C++\\CLion 2025.1\\bin\\cmake\\win\\x64\\bin\\cmake.exe",
+      "args": [
+        "--build",
+        "--preset",
+        "reset-dap"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "dependsOn": [
+        "STM32: 配置 Debug"
+      ],
+      "dependsOrder": "sequence",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      }
+    }
+  ]
+}
